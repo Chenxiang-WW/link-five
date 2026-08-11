@@ -31,4 +31,4 @@ const targets=E.targetIndices({board,owners:owner9,card:{id:'01',kind:'normal'},
 assert.deepEqual(targets,[0,1,2,3,5,6,7,8]);
 
 const tc=E.chooseTimeoutCard({hand:['dead'],pool:['legal'],getTargets:id=>id==='legal'?[1]:[]}); assert.equal(tc.cardId,'legal'); assert.equal(tc.deadDiscardCount,1); assert.equal(tc.source,'pool');
-console.log('Link Five v4.8 engine tests: PASS');
+console.log('Link Five v4.9 engine tests: PASS');

@@ -1,4 +1,4 @@
-# Link Five Web v4.8 — Production Build
+# Link Five Web v4.9 — Production Build
 
 A static HTML5/Web JavaScript version of Link Five using the supplied original artwork and sounds.
 
@@ -28,7 +28,7 @@ Upload the **contents of this directory** as the website root:
 
 Do not upload only `index.html`.
 
-## Production changes in v4.8
+## Production changes in v4.9
 
 - Real-time timer UI updates without rerendering the whole game.
 - Timer uses an absolute wall-clock deadline, so background tabs/lock-screen time cannot pause the turn.
@@ -45,13 +45,13 @@ Do not upload only `index.html`.
 - Automated engine tests cover board generation, adjacency, line detection, double-line wins, protection, Crow targets, and Wild Seed targets.
 - Board pieces use layered glossy 3D-style tokens for clearer visual hierarchy.
 
-## Rules clarified in v4.8
+## Rules clarified in v4.9
 
 - A single move may complete two separate five-lines; both count immediately.
 - For a six/seven-piece run, only the exact five-piece sequence recorded as completed becomes protected. Extra extension pieces are not protected unless they form another completed line.
 
 
-### v4.8 critical fix
+### v4.9 critical fix
 - No ES modules: works when `index.html` is opened directly from `file://` as well as HTTPS hosting.
 - Added visible fatal-error screen instead of silent blank pages.
 - Board uses a maximum-board layout across desktop, landscape and portrait devices.
@@ -59,5 +59,5 @@ Do not upload only `index.html`.
 - Audio preload failures are non-fatal; missing image assets remain fatal.
 
 
-## v4.8 Mobile visual priority
+## v4.9 Mobile visual priority
 On phones, the layout prioritizes the board, piece size, all five hand cards, and the current-player/timer HUD. Rules/New Game move into compact top-bar controls; message and secondary utility rows yield space instead of forcing scrolling. The hand remains a fixed five-column layout with no horizontal scrolling.

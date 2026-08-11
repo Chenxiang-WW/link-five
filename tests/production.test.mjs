@@ -16,7 +16,7 @@ assert.ok(css.includes('.hand::-webkit-scrollbar{display:none}'),'hand scrollbar
 assert.ok(css.includes('overflow:visible;'),'hand must not require horizontal scrolling');
 assert.ok(css.includes('.game-mobile-tool{display:none}'),'mobile top utility class must exist');
 assert.ok(css.includes('.utility-row,.message-card,.selection-preview{display:none!important}'),'secondary phone UI must yield space');
-assert.ok(css.includes('grid-template-rows:min( calc(100vw - 8px), calc(100dvh - 242px) ) minmax(0,1fr)'),'portrait layout must prioritize the board');
+assert.ok(css.includes('grid-template-rows:min(calc(100vw),calc(100dvh - 212px)) minmax(0,1fr)'),'portrait layout must prioritize the board');
 assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),'hand must remain five columns');
 
 const files=[];
@@ -24,4 +24,4 @@ for(const dir of ['assets/cards','assets/special','assets/logo','assets/sounds']
   for(const f of fs.readdirSync(path.join(root,dir))) files.push(path.join(dir,f));
 }
 for(const f of files) assert.ok(fs.statSync(path.join(root,f)).size>0,`empty asset: ${f}`);
-console.log(`Link Five v4.8 production static checks: PASS (${files.length} assets)`);
+console.log(`Link Five v4.9 production static checks: PASS (${files.length} assets)`);
