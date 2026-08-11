@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f7f7f9">
+<meta name="apple-mobile-web-app-title" content="Link Five">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/logo/icon-192.png" type="image/png"><title>Link Five · 达阵</title>
+<link rel="stylesheet" href="./css/app.css">
+
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<script>
+(function(){
+  function showFatal(message){
+    var app=document.getElementById('app');
+    if(!app)return;
+    app.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#f7f7f9;font-family:system-ui,-apple-system,sans-serif"><div style="width:min(620px,100%);background:#fff;border:1px solid #e1e1e6;border-radius:22px;padding:26px;box-shadow:0 18px 60px rgba(20,20,30,.12);text-align:center"><div style="font-size:42px;margin-bottom:8px">⚠️</div><h1 style="margin:0 0 8px">Link Five</h1><p style="color:#666;line-height:1.5">游戏启动失败，请重新加载页面。</p><details style="text-align:left;margin:16px 0"><summary>技术信息</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;background:#f7f7f9;padding:10px;border-radius:10px">'+String(message).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</pre></details><button onclick="location.reload()" style="border:0;background:#1e88e5;color:#fff;border-radius:12px;padding:11px 18px;font-weight:700">重新加载</button></div></div>';
+  }
+  window.addEventListener('error',function(e){showFatal(e.error&&e.error.stack||e.message||'Unknown error')});
+  window.addEventListener('unhandledrejection',function(e){showFatal(e.reason&&e.reason.stack||e.reason||'Unhandled promise rejection')});
+})();
+</script>
+<script src="./js/engine.js" defer></script>
+<script src="./js/app.js" defer></script>
+
+</body>
+</html>

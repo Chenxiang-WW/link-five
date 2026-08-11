@@ -1,0 +1,295 @@
+{
+  "build": "4.5",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2291,
+      "sha256": "a9c35db884f8b946405f253e240d78f0b6e233d5b894b2c17676e0a76260fada"
+    },
+    {
+      "path": "assets/cards/01_apple.png",
+      "bytes": 50949,
+      "sha256": "ea26f40e6636a030a002d4bb10e47377068d5e0459f266117ecf113f84128dba"
+    },
+    {
+      "path": "assets/cards/02_pear.png",
+      "bytes": 43676,
+      "sha256": "57cb73f8e54e28df9c74f423fd52f1b67340484526856a40f2d080e444edc420"
+    },
+    {
+      "path": "assets/cards/03_strawberry.png",
+      "bytes": 57429,
+      "sha256": "329a92749715db89981bffb222094239092e2e5d02ea6a67e0af3873a3e08d74"
+    },
+    {
+      "path": "assets/cards/04_blueberry_basket.png",
+      "bytes": 66926,
+      "sha256": "863d5fc1ca813ac5055659508c8e41562f1f1c6d9862ed3d46427ff975256e04"
+    },
+    {
+      "path": "assets/cards/05_pumpkin.png",
+      "bytes": 55047,
+      "sha256": "8091303388d4ec576a8f0b198420e831b71367d81367e603fe2c9b3fd50e8b46"
+    },
+    {
+      "path": "assets/cards/06_carrot.png",
+      "bytes": 41586,
+      "sha256": "f6e0e5a1e66033591e0a1bb9f1a7255e193a424063bfa4df4cea185b43c91c1a"
+    },
+    {
+      "path": "assets/cards/07_corn.png",
+      "bytes": 51240,
+      "sha256": "1f94bf8e33671815c3d40f3ab9332ab8f4a299d10787f6c35128df2eb5c2c36c"
+    },
+    {
+      "path": "assets/cards/08_tomato.png",
+      "bytes": 52273,
+      "sha256": "5c6c2ced143e755e2d2873b29234ff4e0ec3ff1a73fc059601ccc234d1523f08"
+    },
+    {
+      "path": "assets/cards/09_eggplant.png",
+      "bytes": 42748,
+      "sha256": "f40fccf4104c307b4ef3920f0221e5a35b479c0159817d1ebae82b03245aab77"
+    },
+    {
+      "path": "assets/cards/10_sunflower.png",
+      "bytes": 55904,
+      "sha256": "9973372ee0660080375f630d2fa39fc81de5f6ed52f6a27a05c3ef88224169c1"
+    },
+    {
+      "path": "assets/cards/11_tulip.png",
+      "bytes": 44619,
+      "sha256": "84844f1102cb5ff24307741b95026f3276ee901a7e8a1f229f0037ac34b222cc"
+    },
+    {
+      "path": "assets/cards/12_mushroom.png",
+      "bytes": 52732,
+      "sha256": "c9c6de927dbb2cdee0ba35d40d82c78c0ee343cfac75a171511a0ec9399ed895"
+    },
+    {
+      "path": "assets/cards/13_wheat.png",
+      "bytes": 50844,
+      "sha256": "5c10eb4781109b037f0c94d9df9102d54fed6205c60c94932c04bea6d0d7ca4b"
+    },
+    {
+      "path": "assets/cards/14_hay_bale.png",
+      "bytes": 72722,
+      "sha256": "5c8538d79a85cac3b0433bee693215ce27754e065bcbdd40e731314de78b61fe"
+    },
+    {
+      "path": "assets/cards/15_watering_can.png",
+      "bytes": 64063,
+      "sha256": "f5359f77afb16e60e743acb2689feb8f9d33e9fb71d8207640ca57662e5d406e"
+    },
+    {
+      "path": "assets/cards/16_shovel.png",
+      "bytes": 37260,
+      "sha256": "17440ec4451570a97aefac95da1ea1c1eae15872854674e4d17fa2918ec4fe53"
+    },
+    {
+      "path": "assets/cards/17_rake.png",
+      "bytes": 35003,
+      "sha256": "a2ae3786b4fafc2502d62861a6be972345186854857e6f9764a00397746b1b84"
+    },
+    {
+      "path": "assets/cards/18_bucket.png",
+      "bytes": 57587,
+      "sha256": "f35c2f9583ae7464918d5d613add707898df3708fc65bf0274cdd6612b84bf70"
+    },
+    {
+      "path": "assets/cards/19_milk_bottle.png",
+      "bytes": 35142,
+      "sha256": "b13373b1a0b9919ab44a52565e519f55509b786e3c54cd76012f5ebea155fb9d"
+    },
+    {
+      "path": "assets/cards/20_egg_basket.png",
+      "bytes": 63362,
+      "sha256": "0443cee3c914a4f593560238132a97a16adda5b3a2465e787ce53807289046a7"
+    },
+    {
+      "path": "assets/cards/21_barn.png",
+      "bytes": 66130,
+      "sha256": "33b19129bf29206f2fc78adc370aca48b9ca75ac0c64681ce0a466f0302bbb86"
+    },
+    {
+      "path": "assets/cards/22_tractor.png",
+      "bytes": 64776,
+      "sha256": "179b8e57d97df5d011bea1172884568ecad1019d2be7738b4150bcad577cecad"
+    },
+    {
+      "path": "assets/cards/23_windmill.png",
+      "bytes": 57862,
+      "sha256": "3b84eb51999964915959d9a7d1da16d16aea99336fe151acb0d12ede137d878b"
+    },
+    {
+      "path": "assets/cards/24_chicken.png",
+      "bytes": 50685,
+      "sha256": "492a2d8a6b5ad822f896c8f853aa3abdbfe0f45832ec0b5cb2acb8be67068966"
+    },
+    {
+      "path": "assets/cards/25_rooster.png",
+      "bytes": 55880,
+      "sha256": "fa22c6c878b5267d288530977ca95a6d31a46b74e2c3b634c3931a31c73123d0"
+    },
+    {
+      "path": "assets/cards/26_cow.png",
+      "bytes": 68562,
+      "sha256": "c4d68daf86488f605430e8a73a5e1a59ab928a86e970fcbd26cb6293f5979fdf"
+    },
+    {
+      "path": "assets/cards/27_sheep.png",
+      "bytes": 60902,
+      "sha256": "b004fcc79f2a564b933a3fa630ee0c69c7d9817bc8aac6f7a74e98e458301328"
+    },
+    {
+      "path": "assets/cards/28_pig.png",
+      "bytes": 58141,
+      "sha256": "edc4622b6f3a7d4f25c74b195a39016c5bcb8d5823cb7b6e3c186d8841278100"
+    },
+    {
+      "path": "assets/cards/29_duck.png",
+      "bytes": 44460,
+      "sha256": "f22117100074d7803aa30c8fc75471124114889790ac2ba4ff5f7620bf21cf82"
+    },
+    {
+      "path": "assets/cards/30_horse.png",
+      "bytes": 49605,
+      "sha256": "cdff4a639fefeb0ad410c629b536e269fa9911b48a4578a7784870f9b96a8df9"
+    },
+    {
+      "path": "assets/cards/31_bee.png",
+      "bytes": 57658,
+      "sha256": "2d00936a8ea132579cd8c3b8adc09f4cb3a6370b94be7e10cdaaa1694a4f701a"
+    },
+    {
+      "path": "assets/cards/32_butterfly.png",
+      "bytes": 65519,
+      "sha256": "5a8d2c0545a93549b5a371ceba2d293ecd81faf7b1aea1fb84094b5c9ca5915f"
+    },
+    {
+      "path": "assets/cards/33_sprout.png",
+      "bytes": 50554,
+      "sha256": "89b9d10fbdc46bea6fe0ee4bd7410e4f835e61d0eaa7dcdf9fcb0e3dfcf93bc3"
+    },
+    {
+      "path": "assets/cards/34_apple_tree.png",
+      "bytes": 58190,
+      "sha256": "7a6615a8be87798c0c4ef36616e5124ec8043ba2ea4d8e7929e4e31f57456d03"
+    },
+    {
+      "path": "assets/cards/35_fence.png",
+      "bytes": 57778,
+      "sha256": "240592af3ee1554e64c237f32d9186bdf67185d281b883c3461a5a30b6940179"
+    },
+    {
+      "path": "assets/cards/36_scarecrow.png",
+      "bytes": 65384,
+      "sha256": "e174fa348f210e1cf9c47b6496395f91e8a3bce36119e801e8d342c6e0e8fff8"
+    },
+    {
+      "path": "assets/cards/37_strawberry_jam.png",
+      "bytes": 63647,
+      "sha256": "bd34c76073fe9024efe77754b8505c7fc48d8f395a6fd1f534184c16e1c7e533"
+    },
+    {
+      "path": "assets/cards/38_cheese.png",
+      "bytes": 61666,
+      "sha256": "4b1237dbaeba5fc617b7f3035e13d9d9f35a1e9b46be72850d367e1364a925de"
+    },
+    {
+      "path": "assets/cards/39_goat.png",
+      "bytes": 53873,
+      "sha256": "2664f4824fe6edc790d699134e28249f4cb628ab075c757233be0eb41c874c04"
+    },
+    {
+      "path": "assets/logo/icon-192.png",
+      "bytes": 7375,
+      "sha256": "8b8d7a20fd73f34e268c9dec7c473660286b59a0ead4dc7bcfe0d0455a6645f1"
+    },
+    {
+      "path": "assets/logo/icon-512.png",
+      "bytes": 56466,
+      "sha256": "dc9caadb300ff3f3b6752e9ef65a460285d9ffedffac96b951e11ebdb117c931"
+    },
+    {
+      "path": "assets/logo/logo.png",
+      "bytes": 761924,
+      "sha256": "0292dfcacfa7c19920a4dba4c68c5edec82d367c382cdd46515d037b33c49057"
+    },
+    {
+      "path": "assets/logo/logo.svg",
+      "bytes": 1105,
+      "sha256": "1b0277b9e4550d9773704c55d733160982ddae084a4fec6c3c78c1420f317303"
+    },
+    {
+      "path": "assets/sounds/button_click.wav",
+      "bytes": 8422,
+      "sha256": "6e8cfd52c74bed00a322dec1ae2c60fa99312f3f3f4277d2a89ad83391a06866"
+    },
+    {
+      "path": "assets/sounds/line_complete.wav",
+      "bytes": 68840,
+      "sha256": "109b97a634fdda701362c7d6b8bbe85c0710e0768969a75e3fa771b8505a5a7b"
+    },
+    {
+      "path": "assets/sounds/turn_complete.wav",
+      "bytes": 31796,
+      "sha256": "5625414ed49cbe2ab65656c358b63abf161dea697255840eb6cc5f9f814d83a9"
+    },
+    {
+      "path": "assets/sounds/victory.wav",
+      "bytes": 163214,
+      "sha256": "8bd3a40716064b7dc8534c24f9736cf59f1314d16d938d596d4b3668685885f7"
+    },
+    {
+      "path": "assets/special/mischief_crow.png",
+      "bytes": 189972,
+      "sha256": "3b4d6cb3c3548b32d2c0b14f4198dfb781b0481658a3b7bbd28367e39931832e"
+    },
+    {
+      "path": "assets/special/wild_seed.png",
+      "bytes": 181396,
+      "sha256": "8c41c8e8f05c465c9ee7df0683008b1748cc1045cc1bb874c89f1ddd9fcce0e5"
+    },
+    {
+      "path": "css/app.css",
+      "bytes": 23334,
+      "sha256": "70ad61589968cca2d777815e483ee7f0ac85c7f18d3e65abc403de3ca93e192b"
+    },
+    {
+      "path": "index.html",
+      "bytes": 734,
+      "sha256": "f02b1f28df1909edf5cdb39d925c001c8cfa7c98e9bad288e72d6d9f5dab893a"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 48139,
+      "sha256": "50674dee7c5aeec8ae830d3a7f25d217811a7db28760c0d41b856cd782ee4b4f"
+    },
+    {
+      "path": "js/engine.js",
+      "bytes": 5846,
+      "sha256": "5a7bae999423894c1e2049da908ed084e444d7c0e848aca5e27511714e7dfd7d"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 453,
+      "sha256": "e8aba4d1fbe82c9565cfc0fac1635064335594c10c58cafa83d7b4de61566d40"
+    },
+    {
+      "path": "package.json",
+      "bytes": 130,
+      "sha256": "a3d763b03627fb834ac18d3effb546c6e85ababe6603acfd8121ca4ee6d573fc"
+    },
+    {
+      "path": "tests/engine.test.mjs",
+      "bytes": 4624,
+      "sha256": "4930a6740232c9f13c65a30424287dca0100437030f663fbef1ddd621d8cc933"
+    },
+    {
+      "path": "tests/production.test.mjs",
+      "bytes": 1575,
+      "sha256": "367c99b62ee18f85735b6b3234fe022411b1bbb922feb531db3d746191454a84"
+    }
+  ]
+}

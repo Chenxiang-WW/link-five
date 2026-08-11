@@ -1,0 +1,9 @@
+{
+  "name": "link-five-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/engine.test.mjs && node tests/production.test.mjs"
+  },
+  "version": "4.8.0"
+}

@@ -1,0 +1,418 @@
+:root{--bg:#f7f7f9;--panel:#fff;--text:#111;--muted:#707078;--line:#e1e1e6;--shadow:0 8px 24px rgba(25,25,35,.10);--red:#e53935;--redLight:#ffebe9;--blue:#1e88e5;--blueLight:#e8f3ff;--gold:#f6c242;--goldLight:#fff9e0;--seed:#dea424;--seedLight:#fff8da;--crow:#675894;--crowLight:#ebecf1;--green:#2e9b63;--greenLight:#eaf8f0;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Noto Sans JP",sans-serif}button{font:inherit;color:inherit}button:focus-visible{outline:3px solid rgba(30,136,229,.35);outline-offset:2px}.hidden{display:none!important}
+#app{width:100%;height:100%;min-height:100%;overflow:auto} .screen{width:100%;min-height:100dvh;padding:18px;display:flex;flex-direction:column}
+.btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 #dddde2;transition:.12s transform,.12s background,.12s border-color}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #dddde2}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #166ebc}.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 #b92724}.btn.dark{background:#111;border-color:#111;color:#fff;box-shadow:0 3px 0 #000}.btn.small{padding:7px 11px;min-height:38px;border-radius:12px;font-size:14px}.btn:disabled{opacity:.45;cursor:default;box-shadow:0 1px 0 #dddde2;transform:none}
+.langs{display:flex;gap:6px}.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:34px;font-size:12px;cursor:pointer}.lang.active{background:#111;color:#fff;border-color:#111}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:-.03em;font-size:26px}.brandline{display:flex;align-items:center;gap:10px}.brandline:before,.brandline:after{content:"";height:4px;width:44px;background:#111;border-radius:4px}.brandline:before{background:var(--red)}.brandline:after{background:var(--blue)}
+.menu{align-items:center;justify-content:center;text-align:center;position:relative}.menu-head{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:flex-end;gap:8px}.hero{margin-top:70px;display:flex;flex-direction:column;align-items:center;gap:12px}.hero .brand{font-size:clamp(44px,8vw,78px)}.tagline{color:var(--muted);font-size:16px}.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(240px,380px));gap:18px;margin-top:32px;width:min(780px,100%)}.mode-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:.15s transform,.15s border-color}.mode-card:active{transform:translateY(2px)}.mode-card h2{margin:0 0 8px;font-size:22px}.mode-card p{margin:0 0 16px;color:var(--muted);line-height:1.5}.mode-card .mode-accent{font-size:13px;font-weight:700}.mode-card.classic .mode-accent{color:var(--red)}.mode-card.comp .mode-accent{color:var(--blue)}.menu-bottom{display:flex;gap:10px;margin-top:22px;align-items:center;justify-content:center}.version{color:#aaa;font-size:12px;margin-top:28px}
+.rules{max-width:1100px;margin:0 auto;width:100%}.rules-tabs{display:flex;justify-content:center;gap:8px;margin:18px 0}.rules-tabs .btn.active{color:#fff;background:var(--red);border-color:var(--red)}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rule-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;gap:14px}.rule-num{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}.rule-card h3{margin:0 0 6px;font-size:16px}.rule-card p{margin:0;color:#555;line-height:1.55;font-size:14px}.rule-footer{text-align:center;color:#666;font-size:13px;margin:18px 0}
+.game-screen{padding:12px;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;max-width:1500px;width:100%;margin:0 auto 8px}.game-top .left,.game-top .right{display:flex;align-items:center;gap:7px}.game-title{font-weight:800;font-size:20px;letter-spacing:-.02em}.game-layout{width:100%;max-width:1500px;height:auto;min-height:0;margin:0 auto;display:grid;grid-template-columns:minmax(520px,1fr) minmax(330px,470px);gap:12px;align-items:stretch;flex:1;overflow:hidden}.board-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow);min-width:0;min-height:0;height:100%;display:flex;flex-direction:column}.board-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.subtitle{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.board-wrap{width:100%;flex:1;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden}.board{position:relative;display:grid;gap:4px;width:min(100%,760px);height:auto;max-width:100%;aspect-ratio:1/1;flex:0 1 auto}.cell{position:relative;min-width:0;min-height:0;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;cursor:pointer;user-select:none;touch-action:manipulation;overflow:hidden;transition:.1s transform,.1s background,.1s border-color}.cell:active{transform:scale(.96)}.cell .icon{width:82%;height:82%;display:grid;place-items:center;line-height:1}.cell .icon img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cell.target.normal{background:var(--goldLight);border:3px solid var(--gold)}.cell.target.seed{background:var(--seedLight);border:3px solid var(--seed)}.cell.target.crow{background:var(--crowLight);border:3px solid var(--crow)}.cell.completed{background:var(--goldLight);border:3px solid var(--gold)}.cell.latest{box-shadow:inset 0 0 0 3px rgba(30,136,229,.28)}.cell.crow-target .piece{box-shadow:0 0 0 4px rgba(103,88,148,.28)}.cell.protected .piece:after{content:"";position:absolute;inset:-2px;border:2px solid var(--gold);border-radius:50%}.piece{position:absolute;width:62%;height:62%;max-width:46px;max-height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:clamp(11px,2.2vw,20px);border:3px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(0,0,0,.20)}.piece.red{background:var(--red)}.piece.blue{background:var(--blue)}.piece .halo{position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:.25}.wild-space{font-size:clamp(13px,2.5vw,24px);font-weight:900;color:#111}.wild-space span{font-size:.75em;opacity:.8}.line-layer{position:absolute;inset:0;pointer-events:none}.line{position:absolute;height:6px;border-radius:10px;transform-origin:left center;z-index:5}.line.red{background:var(--red)}.line.blue{background:var(--blue)}.wild-space{display:flex;align-items:center;justify-content:center;gap:3px}.wild-mini{width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.55em;font-weight:900;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.15)}.wild-mini.red{background:var(--red)}.wild-mini.blue{background:var(--blue)}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:2px}.status-card,.hand-card,.message-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.status-row{display:flex;align-items:center;gap:10px}.current-token{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px}.current-token.red{background:var(--red)}.current-token.blue{background:var(--blue)}.current-info{min-width:0;flex:1}.current-name{font-weight:800}.current-turn{font-size:12px;color:var(--muted);margin-top:2px}.timer{min-width:94px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:5px 9px;background:#fff}.timer.warn{background:var(--redLight);border-color:var(--red);color:var(--red)}.timer-label{font-size:10px;color:#888}.timer-value{font-size:22px;font-weight:900;line-height:1.1}.deckbox{text-align:center;min-width:58px}.decknum{font-size:25px;font-weight:900}.decklabel{font-size:10px;color:#888}.player-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.player-badge{border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left}.player-badge.active{box-shadow:inset 0 0 0 2px currentColor}.player-badge.red{color:var(--red)}.player-badge.blue{color:var(--blue)}.mini-token{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;flex:0 0 26px}.mini-token.red{background:var(--red)}.mini-token.blue{background:var(--blue)}.badge-text{min-width:0;font-size:11px;color:#555}.badge-text strong{display:block;color:#111;font-size:12px}.hand-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.hand-title{font-weight:800}.hand-sub{font-size:11px;color:#888}.hand{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding:3px 2px 5px;scrollbar-width:thin}.card{flex:0 0 76px;height:105px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:7px 5px;cursor:pointer;box-shadow:0 3px 0 #dddde2;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;touch-action:manipulation}.card:active{transform:translateY(2px);box-shadow:0 1px 0 #dddde2}.card.selected{transform:translateY(-8px);border-width:3px}.card.normal.selected{border-color:var(--red);background:var(--redLight)}.card.seed{border-color:var(--seed)}.card.seed.selected{background:var(--seedLight)}.card.crow{border-color:var(--crow)}.card.crow.selected{background:var(--crowLight)}.card-icon{width:54px;height:54px;display:grid;place-items:center;line-height:1;flex:0 0 54px}.card-icon img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.card-name{font-size:10px;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.special-tag{position:absolute;top:4px;right:5px;font-size:11px;font-weight:900}.message-card{min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;color:#555;font-size:13px;line-height:1.45}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls .btn{flex:1;min-width:150px}.dead-status{font-size:11px;color:#888;text-align:center}.explain{font-size:12px;color:#777;line-height:1.45}.target-count{font-weight:800;color:#111}.selection-preview{padding:10px 12px;border-radius:14px;background:#fafafa;border:1px solid var(--line);font-size:12px;color:#555}.selection-preview strong{color:#111}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,18,22,.45);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;z-index:50}.modal{width:min(560px,100%);background:#fff;border-radius:26px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}.modal-token{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:31px;font-weight:900;margin:0 auto 16px}.modal-token.red{background:var(--red)}.modal-token.blue{background:var(--blue)}.modal h2{margin:0 0 8px;font-size:27px}.modal p{margin:0 auto 16px;color:#666;line-height:1.55;max-width:430px}.modal-reason{font-size:13px;font-weight:700;color:#333;min-height:20px;margin-bottom:12px}.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.winner-actions .btn{min-width:130px}
+#gameContent.blurred{filter:blur(10px);pointer-events:none;user-select:none}
+.portrait-note{display:none}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:900px){.screen{padding:12px}.game-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);}.board-panel{padding:8px}.board{width:min(100%,680px)}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.status-card{grid-column:1/-1}.message-card{grid-column:1/-1}.hand-card{grid-column:1/-1}.controls{grid-column:1/-1}.game-top{flex-wrap:wrap}.game-top .center-title{order:3;width:100%;text-align:center}.top-actions{gap:5px}.btn{padding:9px 12px}.mode-grid{grid-template-columns:1fr;max-width:520px}.hero{margin-top:48px}}@media (max-width:900px) and (orientation:landscape){.game-screen{padding:8px}.game-layout{grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:minmax(0,1fr);gap:8px;align-items:stretch}.board-panel{padding:6px}.board{width:min(100%,calc(100vh - 86px));max-width:680px}.side{display:flex;flex-direction:column;gap:7px}.status-card,.message-card,.hand-card,.controls{grid-column:auto}.hand{max-height:118px}.card{flex-basis:68px;height:94px}.card-icon{width:46px;height:46px;flex-basis:46px}.game-top{min-height:38px;margin-bottom:4px}.game-top .center-title{order:0;width:auto}.brand-logo.game{width:120px;max-height:34px}}
+@media (max-width:600px){.rule-grid{grid-template-columns:1fr}.rules-tabs{overflow-x:auto;justify-content:flex-start}.brand{font-size:22px}.game-title{font-size:17px}.game-top .left .btn:nth-child(2){display:none}.game-top .right .btn{font-size:12px;padding:7px 9px}.side{grid-template-columns:1fr}.status-card,.message-card,.hand-card,.controls{grid-column:auto}.board-header{margin-bottom:5px}.subtitle{font-size:11px}.board{gap:3px}.cell{border-radius:7px}.card{flex-basis:70px;height:98px}.card-icon{width:48px;height:48px;flex-basis:48px}.controls .btn{min-width:0}.hero .brand{font-size:46px}.menu-bottom{flex-wrap:wrap}.menu-head{top:12px;left:12px;right:12px}.langs{transform:scale(.9);transform-origin:right top}.modal{padding:22px 18px}.modal h2{font-size:24px}}
+@media (orientation:portrait) and (max-width:600px){.game-screen{padding-bottom:20px}.board{width:min(100%,520px)}.game-layout{gap:8px}.status-card{padding:10px}.hand-card{padding:10px}}
+.brand-logo{display:block;width:min(310px,72vw);height:auto;max-height:120px;object-fit:contain;margin:0 auto 2px}.brand-logo.game{width:150px;max-height:42px;margin:0}
+
+@media (max-width:900px) and (orientation:portrait){
+ .game-screen{height:100dvh;overflow:hidden;padding:8px}
+ .game-top{flex:0 0 auto;min-height:38px;margin-bottom:4px}
+ .game-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:auto;flex:1;min-height:0;overflow:hidden;gap:6px}
+ .board-panel{height:auto;max-height:52dvh;padding:6px}
+ .board-wrap{flex:0 0 auto;height:min(52dvh,calc(100vw - 28px));max-height:52dvh}
+ .board{width:min(100%,52dvh,calc(100vw - 28px));height:min(100%,52dvh,calc(100vw - 28px))}
+ .side{overflow-y:auto;padding-right:0}
+}
+@media (max-width:520px){
+ .game-top .center-title{min-width:80px}
+ .game-top .right{margin-left:auto}
+ .game-top .left{margin-right:auto}
+ .game-top .btn.small{min-height:34px;padding:6px 9px;font-size:12px}
+ .status-row{gap:7px}
+ .current-token{width:36px;height:36px;font-size:16px}
+ .timer{min-width:78px;padding:4px 7px}
+ .timer-value{font-size:19px}
+ .deckbox{min-width:44px}
+ .decknum{font-size:21px}
+ .player-badges{margin-top:8px}
+ .hand{gap:6px}
+}
+.boot-screen{width:100%;height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg)}.boot-card{width:min(520px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center;box-shadow:var(--shadow)}.boot-card h1{margin:0 0 8px}.boot-card p{color:var(--muted);line-height:1.5}.boot-spinner{width:42px;height:42px;margin:0 auto 18px;border:4px solid #e5e5e8;border-top-color:#111;border-radius:50%;animation:spin .8s linear infinite}.boot-icon{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:28px;font-weight:900}.boot-detail{background:#f7f7f9;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:12px;word-break:break-all}.missing-list{margin:12px 0;text-align:left;max-height:180px;overflow:auto;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:#111;color:#fff;border-radius:12px;padding:10px}.missing-list div+div{margin-top:5px}@keyframes spin{to{transform:rotate(360deg)}}
+
+/* v4.5 production polish */
+:root{
+  --piece-red-1:#ff6b63;--piece-red-2:#d92825;--piece-blue-1:#5db6ff;--piece-blue-2:#176bc1;
+  --piece-gold:#f4c94d;--surface-soft:#f8f8fa;
+}
+html,body,#app{overscroll-behavior:none}
+#app{overflow:hidden}
+.screen{min-height:0}
+.game-screen{height:100dvh;min-height:0;max-height:100dvh;padding:10px;overflow:hidden;gap:0}
+.game-top{flex:0 0 42px;min-height:42px;margin-bottom:6px}
+.game-layout{height:auto;flex:1 1 auto;min-height:0;overflow:hidden}
+.board-panel{min-height:0;overflow:hidden}
+.board-wrap{min-height:0;min-width:0}
+.board{flex:0 0 auto}
+.side{min-height:0;overflow:auto;overscroll-behavior:contain}
+
+/* More polished board pieces: layered, glossy tokens rather than flat letters. */
+.piece{
+  width:64%;height:64%;max-width:48px;max-height:48px;min-width:18px;min-height:18px;
+  border:2px solid rgba(255,255,255,.96);border-radius:50%;
+  display:grid;place-items:center;position:absolute;z-index:7;
+  color:#fff;font-weight:900;font-size:clamp(10px,2vw,18px);
+  box-shadow:0 5px 9px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.72),inset 0 -4px 8px rgba(0,0,0,.20);
+  transform:translateZ(0);transition:transform .12s ease,box-shadow .12s ease;
+}
+.piece.red{background:radial-gradient(circle at 32% 24%,var(--piece-red-1) 0 12%,#ef4943 35%,var(--piece-red-2) 100%)}
+.piece.blue{background:radial-gradient(circle at 32% 24%,var(--piece-blue-1) 0 12%,#2e8fe8 35%,var(--piece-blue-2) 100%)}
+.piece::before{content:"";position:absolute;inset:9%;border:1px solid rgba(255,255,255,.32);border-radius:50%;pointer-events:none}
+.piece-core{position:relative;z-index:2;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.32)}
+.piece-shine{position:absolute;left:18%;top:12%;width:30%;height:18%;border-radius:50%;background:rgba(255,255,255,.62);filter:blur(.5px);transform:rotate(-22deg);pointer-events:none}
+.cell:active .piece{transform:scale(.94)}
+.cell.protected .piece{box-shadow:0 5px 10px rgba(0,0,0,.22),0 0 0 2px rgba(244,201,77,.55),0 0 0 4px rgba(244,201,77,.14),inset 0 1px 1px rgba(255,255,255,.72),inset 0 -4px 8px rgba(0,0,0,.20)}
+.cell.protected .piece:after{inset:-4px;border:2px solid var(--piece-gold);box-shadow:0 0 0 2px rgba(255,255,255,.72);}
+.cell.crow-target .piece{box-shadow:0 0 0 3px rgba(103,88,148,.32),0 0 0 6px rgba(103,88,148,.10),0 5px 9px rgba(0,0,0,.22)}
+.cell.focus-piece .piece{animation:piecePulse .9s ease-in-out 2}
+@keyframes piecePulse{50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(246,194,66,.42),0 6px 12px rgba(0,0,0,.24)}}
+
+.wild-space{padding:10%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.wild-mini{box-shadow:0 2px 5px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.65)}
+
+.review-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#fffdf3,#fff);border:1px solid #f0df9a;border-radius:14px;padding:8px 12px;margin:0 auto 6px;width:min(1500px,100%);box-shadow:0 4px 14px rgba(25,25,35,.08)}
+.review-bar div{display:flex;align-items:baseline;gap:10px;min-width:0}.review-bar strong{font-size:13px}.review-bar span{font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-summary{background:linear-gradient(180deg,#fff,#fafafd);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.review-summary-title{font-weight:800;font-size:13px;margin-bottom:10px}.review-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.review-stats div{border-radius:12px;padding:9px;background:var(--surface-soft);display:flex;align-items:center;justify-content:space-between}.review-stats span{font-size:11px;color:#666}.review-stats strong{font-size:18px}
+.player-badge.focus{box-shadow:inset 0 0 0 2px currentColor,0 0 0 2px rgba(246,194,66,.18)}
+
+/* Handoff: remove the hand from the DOM entirely; the modal is the only handoff surface. */
+.game-layout.blurred{filter:blur(10px);pointer-events:none;user-select:none}
+.handoff-backdrop{background:rgba(12,14,20,.48);backdrop-filter:blur(5px)}
+.handoff-modal{border:1px solid rgba(255,255,255,.85);box-shadow:0 22px 70px rgba(0,0,0,.30)}
+
+.boot-screen{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:var(--bg);z-index:200}
+.boot-card{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;box-shadow:0 18px 60px rgba(20,20,30,.12)}
+.boot-card h1{margin:0 0 10px}.boot-card p{color:#666;line-height:1.55}.boot-detail{margin:14px auto;padding:10px 12px;background:#f7f7f9;border-radius:12px;text-align:left;font-size:12px;max-height:220px;overflow:auto}.boot-spinner{width:34px;height:34px;border:4px solid #e6e6eb;border-top-color:var(--blue);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite}.boot-icon{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center;margin:0 auto 14px}.missing-list{max-height:180px;overflow:auto;text-align:left;background:#fff5f4;border:1px solid #f2cfcc;border-radius:12px;padding:10px;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9d2b27}.boot-card .btn{margin:6px}.boot-card.error .boot-detail{background:#f7f7f9}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Desktop / landscape: the game is always constrained by the viewport, never by page height. */
+@media (min-width:901px), (max-width:900px) and (orientation:landscape){
+  .game-layout{grid-template-columns:minmax(0,1fr) minmax(310px,390px);grid-template-rows:minmax(0,1fr)}
+  .board-panel{height:100%}
+  .board-wrap{height:100%}
+}
+
+/* Portrait phones: fixed viewport budget, with only the lower control pane scrolling. */
+@media (max-width:900px) and (orientation:portrait){
+  .game-screen{padding:7px;height:100dvh;max-height:100dvh}
+  .game-top{flex-basis:38px;min-height:38px;margin-bottom:4px}
+  .game-layout{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,46dvh) minmax(0,1fr);height:auto;flex:1;min-height:0;gap:6px}
+  .board-panel{height:100%;padding:6px;border-radius:16px}
+  .board-header{flex:0 0 auto;margin-bottom:4px}
+  .board-wrap{flex:1 1 auto;height:auto;min-height:0}
+  .side{display:flex;min-height:0;overflow:auto;gap:6px;padding:0}
+  .status-card,.hand-card,.message-card{flex:0 0 auto}
+  .controls{flex:0 0 auto}
+  .board{max-width:100%;max-height:100%;}
+}
+
+@media (max-width:520px){
+  .game-top .btn.small{min-height:34px;padding:6px 8px}
+  .brand-logo.game{width:112px;max-height:30px}
+  .piece{max-width:40px;max-height:40px}
+}
+
+
+/* v4.6: production-safe local-file loading + maximum-board layout */
+#app{width:100%;height:100%;overflow:hidden}
+.game-screen{padding:6px;}
+.game-top{flex:0 0 34px;min-height:34px;height:34px;margin:0 auto 3px;}
+.game-top .left,.game-top .right{gap:5px}
+.game-top .btn.small{min-height:32px;padding:5px 9px;font-size:12px}
+.brand-logo.game{width:118px;max-height:28px;margin:0}
+.game-layout{max-width:1800px;grid-template-columns:minmax(0,1fr) minmax(270px,320px);gap:8px;}
+.board-panel{padding:6px;border-radius:16px}
+.board-header{margin-bottom:4px;min-height:20px}
+.subtitle,.explain{font-size:11px}
+.board-wrap{padding:0}
+.board{width:min(100%,1100px);max-width:100%;gap:3px}
+.cell{border-radius:8px}
+.piece{width:66%;height:66%;max-width:58px;max-height:58px}
+.side{gap:7px;padding-right:0}
+.status-card,.hand-card,.message-card{padding:10px;border-radius:15px}
+.status-row{gap:7px}
+.current-token{width:38px;height:38px;font-size:17px}
+.timer{min-width:82px;padding:4px 7px}
+.timer-value{font-size:21px}
+.deckbox{min-width:46px}
+.decknum{font-size:22px}
+.player-badges{margin-top:7px;gap:6px}
+.player-badge{padding:7px 8px}
+.hand{gap:6px;margin-top:7px}
+.card{flex-basis:72px;height:100px}
+.card-icon{width:50px;height:50px;flex-basis:50px}
+.controls{gap:6px}
+.controls .btn{min-width:0;padding:8px 10px}
+.utility-row{display:flex;gap:6px;flex:0 0 auto}
+.utility-row .btn{flex:1}
+.selection-preview{padding:7px 9px;font-size:11px}
+.message-card{min-height:54px;font-size:12px}
+.review-bar{padding:6px 9px;margin-bottom:4px}
+
+/* Desktop: spend almost all vertical space on the board and keep the side rail narrow. */
+@media (min-width:901px){
+ .game-layout{grid-template-columns:minmax(0,1fr) 300px}
+ .board-header{display:none}
+ .board-wrap{height:100%}
+ .board{width:min(100%,1100px)}
+ .side{overflow-y:auto}
+}
+
+/* Landscape phone/tablet: the board gets the full available height; the rail is compact. */
+@media (min-width:601px) and (max-width:900px) and (orientation:landscape){
+ .game-layout{grid-template-columns:minmax(0,1fr) 270px;gap:6px}
+ .board-header{display:none}
+ .board{width:min(100%,calc(100dvh - 52px),1100px)}
+ .side{overflow-y:auto}
+ .hand{max-height:106px}
+ .card{flex-basis:62px;height:88px}
+ .card-icon{width:44px;height:44px;flex-basis:44px}
+}
+
+/* Phones in portrait: board width is the hard physical limit, so give it essentially the whole width. */
+@media (max-width:600px) and (orientation:portrait){
+ .game-screen{padding:5px;height:100dvh;max-height:100dvh}
+ .game-top{flex-basis:32px;min-height:32px;height:32px;margin-bottom:3px}
+ .brand-logo.game{width:102px;max-height:24px}
+ .game-layout{display:grid;grid-template-columns:1fr;grid-template-rows:min(72dvh,calc(100vw - 10px)) minmax(0,1fr);gap:5px;height:auto;flex:1;min-height:0}
+ .board-panel{height:100%;padding:3px;border-radius:13px}
+ .board-header{display:none}
+ .board-wrap{height:100%;width:100%;align-items:center}
+ .board{width:min(calc(100vw - 10px),72dvh);height:min(calc(100vw - 10px),72dvh);max-width:none;max-height:none;gap:2px}
+ .cell{border-radius:6px}
+ .piece{width:70%;height:70%;max-width:44px;max-height:44px;border-width:2px}
+ .side{display:flex;overflow:auto;gap:5px;min-height:0}
+ .status-card{padding:7px}
+ .status-row{gap:5px}
+ .current-token{width:32px;height:32px;font-size:14px}
+ .current-name{font-size:13px}
+ .current-turn{font-size:10px}
+ .timer{min-width:72px;padding:3px 5px}
+ .timer-value{font-size:18px}
+ .deckbox{min-width:38px}
+ .decknum{font-size:19px}
+ .decklabel{font-size:9px}
+ .player-badges{margin-top:5px}
+ .mini-token{width:23px;height:23px;flex-basis:23px}
+ .badge-text{font-size:10px}
+ .badge-text strong{font-size:11px}
+ .hand-card{padding:7px}
+ .hand{gap:5px;margin-top:5px;padding-bottom:3px}
+ .card{flex-basis:64px;height:90px;padding:5px 4px}
+ .card-icon{width:44px;height:44px;flex-basis:44px}
+ .card-name{font-size:9px}
+ .message-card{min-height:42px;padding:7px;font-size:11px}
+ .controls .btn,.utility-row .btn{min-height:36px;padding:6px 8px;font-size:12px}
+ .utility-row{padding-bottom:4px}
+}
+
+/* Very short phones: preserve a large board but let the lower rail scroll. */
+@media (max-width:600px) and (orientation:portrait) and (max-height:700px){
+ .game-layout{grid-template-rows:min(60dvh,calc(100vw - 10px)) minmax(0,1fr)}
+}
+
+/* Make board interaction targets comfortably tappable even when cells are small. */
+@media (pointer:coarse){
+ .cell{touch-action:manipulation}
+ .btn,.card,.player-badge{touch-action:manipulation}
+}
+
+/* v4.7: five-card hand is always fully visible — no horizontal scrolling. */
+.hand-card{min-width:0;overflow:visible}
+.hand{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
+  width:100%;
+  margin-top:7px;
+  padding:9px 1px 5px;
+  overflow:visible;
+  scrollbar-width:none;
+}
+.hand::-webkit-scrollbar{display:none}
+.card{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  max-width:none;
+  flex:none;
+  height:auto;
+  aspect-ratio:.72;
+  padding:5px 3px;
+  border-radius:12px;
+  overflow:visible;
+}
+.card-icon{
+  width:68%;
+  height:auto;
+  aspect-ratio:1;
+  flex:0 0 auto;
+}
+.card-name{
+  width:100%;
+  min-width:0;
+  font-size:clamp(7px,1.15vw,10px);
+  line-height:1.08;
+}
+.card.selected{transform:translateY(-6px)}
+
+@media (min-width:901px){
+  .game-layout{grid-template-columns:minmax(0,1fr) 320px}
+  .hand{gap:5px}
+  .card{padding:5px 3px}
+}
+
+@media (min-width:601px) and (max-width:900px) and (orientation:landscape){
+  .game-layout{grid-template-columns:minmax(0,1fr) 270px}
+  .hand{gap:4px;padding-left:0;padding-right:0}
+  .card{padding:4px 2px;border-radius:10px}
+  .card-icon{width:70%}
+  .card-name{font-size:8px}
+}
+
+@media (max-width:600px) and (orientation:landscape){
+  .game-layout{grid-template-columns:minmax(0,1fr) 270px}
+  .hand{gap:4px;padding-top:8px}
+  .card{padding:4px 2px;border-radius:10px}
+  .card-icon{width:70%}
+  .card-name{font-size:8px}
+}
+
+@media (max-width:600px) and (orientation:portrait){
+  .hand{gap:5px;padding:8px 1px 4px}
+  .card{padding:5px 3px;border-radius:12px}
+  .card-icon{width:68%}
+  .card-name{font-size:clamp(8px,2.4vw,10px)}
+}
+
+/* Very narrow portrait devices: preserve all five cards rather than introducing a scroller. */
+@media (max-width:360px) and (orientation:portrait){
+  .hand{gap:4px}
+  .card{padding:4px 2px;border-radius:10px}
+  .card-icon{width:66%}
+  .card-name{font-size:8px}
+}
+
+
+/* v4.8 Mobile Visual Priority
+   Priority order on phones: board > pieces > five-card hand > current player/timer.
+   Secondary UI yields space; no hand scrolling is allowed. */
+.game-mobile-tool{display:none}
+
+@media (max-width:900px){
+  .game-mobile-tool{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;padding:0;font-size:16px;border-radius:10px}
+  .utility-row,.message-card,.selection-preview{display:none!important}
+  .hand-head{display:none}
+  .hand-card{padding:6px}
+  .side{overflow:hidden!important}
+}
+
+@media (max-width:600px) and (orientation:portrait){
+  /* Fixed viewport budget: the board gets the physical width first, then the compact HUD. */
+  .game-screen{padding:4px;gap:0}
+  .game-top{height:30px;min-height:30px;flex:0 0 30px;margin-bottom:3px}
+  .game-top .left,.game-top .right{gap:4px}
+  .game-top .btn.small{min-height:30px;height:30px;padding:3px 7px;font-size:12px;border-radius:9px}
+  .game-top .left .btn.small{padding-inline:8px}
+  .brand-logo.game{width:100px;max-height:23px}
+
+  .game-layout{
+    grid-template-rows:min( calc(100vw - 8px), calc(100dvh - 242px) ) minmax(0,1fr);
+    gap:4px;
+  }
+  .board-panel{padding:2px;border-radius:12px}
+  .board-wrap{width:100%;height:100%;min-height:0}
+  .board{width:min(calc(100vw - 8px),calc(100dvh - 242px));height:min(calc(100vw - 8px),calc(100dvh - 242px));gap:1.5px}
+  .cell{border-radius:5px;border-width:1px}
+  .cell.target.normal,.cell.target.seed,.cell.target.crow,.cell.completed{border-width:2px}
+  .cell .icon{width:88%;height:88%}
+  .piece{width:76%;height:76%;max-width:none;max-height:none;min-width:0;min-height:0;border-width:2px;font-size:clamp(9px,3vw,15px);box-shadow:0 3px 7px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.72),inset 0 -3px 6px rgba(0,0,0,.20)}
+  .piece-shine{left:17%;top:11%;width:31%;height:18%}
+  .cell.protected .piece{box-shadow:0 3px 7px rgba(0,0,0,.22),0 0 0 2px rgba(244,201,77,.62),0 0 0 3px rgba(244,201,77,.18),inset 0 1px 1px rgba(255,255,255,.72),inset 0 -3px 6px rgba(0,0,0,.20)}
+  .cell.protected .piece:after{inset:-3px}
+
+  /* Compact HUD: current player + timer + deck only. */
+  .side{gap:4px;overflow:hidden!important}
+  .status-card{padding:5px 7px;border-radius:12px;box-shadow:0 3px 10px rgba(25,25,35,.08)}
+  .status-row{gap:6px;min-height:34px}
+  .current-token{width:30px;height:30px;font-size:13px;flex:0 0 30px}
+  .current-info{min-width:0}
+  .current-name{font-size:12px;line-height:1.05}
+  .current-turn{font-size:9px;line-height:1.1;margin-top:1px}
+  .timer{min-width:70px;padding:2px 5px;border-radius:10px}
+  .timer-label{font-size:8px}
+  .timer-value{font-size:18px;line-height:1.05}
+  .deckbox{min-width:34px}
+  .decknum{font-size:18px;line-height:1}
+  .decklabel{font-size:8px}
+  .player-badges{display:none}
+
+  /* Five cards are a fixed five-column hand; cards remain large enough to read and tap. */
+  .hand-card{padding:5px 4px;border-radius:12px}
+  .hand{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;padding:4px 0 3px;overflow:visible}
+  .card{aspect-ratio:.74;border-radius:10px;padding:4px 2px;box-shadow:0 2px 0 #dddde2}
+  .card-icon{width:76%;height:auto;aspect-ratio:1;flex-basis:auto}
+  .card-name{font-size:clamp(7px,2.25vw,10px);line-height:1.05;-webkit-line-clamp:2}
+  .special-tag{top:3px;right:3px;font-size:9px}
+  .card.selected{transform:translateY(-5px);border-width:2px}
+
+  .controls{display:flex;gap:4px;min-height:34px;align-items:center}
+  .controls .btn{min-height:34px;height:34px;padding:5px 9px;font-size:11px;border-radius:10px}
+  .dead-status{font-size:9px}
+}
+
+@media (max-width:600px) and (orientation:portrait) and (max-height:700px){
+  /* Short phones: keep all five cards visible and shrink only secondary spacing, never the hand. */
+  .game-layout{grid-template-rows:min(calc(100vw - 8px),calc(100dvh - 232px)) minmax(0,1fr)}
+  .board{width:min(calc(100vw - 8px),calc(100dvh - 232px));height:min(calc(100vw - 8px),calc(100dvh - 232px))}
+  .hand-card{padding:4px 3px}
+  .hand{padding-top:3px;padding-bottom:2px}
+  .card{padding:3px 2px}
+}
+
+@media (max-width:900px) and (orientation:landscape){
+  /* Landscape phones: board uses height; right rail is compact and never scrolls for the five-card hand. */
+  .game-screen{padding:4px}
+  .game-top{height:30px;min-height:30px;flex:0 0 30px;margin-bottom:3px}
+  .game-top .btn.small{min-height:30px;height:30px;padding:3px 7px;font-size:12px}
+  .brand-logo.game{width:102px;max-height:24px}
+  .game-layout{grid-template-columns:minmax(0,1fr) 258px;gap:5px}
+  .board-panel{padding:2px;border-radius:12px}
+  .board{width:min(calc(100dvh - 42px),100%);height:min(calc(100dvh - 42px),100%);gap:2px}
+  .cell{border-radius:5px}
+  .cell .icon{width:88%;height:88%}
+  .piece{width:74%;height:74%;max-width:none;max-height:none;font-size:clamp(9px,2.5vw,15px)}
+  .side{gap:4px;overflow:hidden!important}
+  .status-card{padding:5px 6px;border-radius:12px}
+  .status-row{gap:5px;min-height:32px}
+  .current-token{width:28px;height:28px;flex-basis:28px;font-size:12px}
+  .current-name{font-size:11px}.current-turn{font-size:8px}
+  .timer{min-width:66px;padding:2px 4px;border-radius:9px}.timer-label{font-size:8px}.timer-value{font-size:17px}
+  .deckbox{min-width:30px}.decknum{font-size:17px}.decklabel{font-size:8px}
+  .player-badges{display:none}
+  .hand-card{padding:4px 5px;border-radius:12px}
+  .hand{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:3px 0;overflow:visible}
+  .card{aspect-ratio:.76;padding:3px 2px;border-radius:9px}
+  .card-icon{width:72%;height:auto;aspect-ratio:1;flex-basis:auto}
+  .card-name{font-size:8px;line-height:1.02}
+  .special-tag{font-size:8px;top:2px;right:2px}
+  .controls .btn{min-height:30px;height:30px;padding:4px 8px;font-size:10px;border-radius:9px}
+}
+
+@media (min-width:901px){
+  .game-mobile-tool{display:none}
+  .game-layout{grid-template-columns:minmax(0,1fr) 300px}
+  .piece{width:70%;height:70%;max-width:none;max-height:none}
+}
