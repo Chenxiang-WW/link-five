@@ -1,0 +1,446 @@
+/* =======================================================================
+   Link Five · theme-v5
+   Loaded AFTER css/app.css. Two jobs:
+     1. Visual identity — "sun-bleached paper + plowed field" to match the
+        hand-drawn farm artwork, instead of neutral iOS grey.
+     2. Layout — all sizing driven by CSS variables that js/layout-v5.js
+        measures at runtime, so the board is never at the mercy of the
+        competing media queries in app.css.
+   Every layout rule is scoped to body.l5-portrait / body.l5-landscape,
+   which layout-v5.js sets. Nothing here applies until that JS runs, so a
+   JS failure degrades to the old behaviour rather than a broken screen.
+   ======================================================================= */
+
+/* ---------- 1. Tokens ------------------------------------------------- */
+:root{
+  /* Farm palette, pulled from the card artwork's own world */
+  --paper:#F1E9D9;          /* page: sun-bleached hay paper */
+  --paper-edge:#E4D8BF;
+  --plot-a:#FDFAF3;         /* light plot tile */
+  --plot-b:#EBDFC6;         /* dark plot tile (checkerboard) */
+  --tray:#DCCDAC;           /* wooden seed tray / board frame */
+  --tray-d:#C4B08A;
+  --ink:#332A1F;
+  --ink-2:#6E5F4B;
+  --rule:#DCCFB4;
+
+  --barn:#BE3A2B;           /* red team: barn paint */
+  --barn-d:#8C2419;
+  --barn-l:#E38471;
+  --barn-wash:#F8E7E1;
+
+  --sky:#2A6C99;            /* blue team: denim / open sky */
+  --sky-d:#174B70;
+  --sky-l:#7EBBE0;
+  --sky-wash:#E3EFF7;
+
+  --hay:#D89A22;            /* gold: wild spaces, protected lines */
+  --hay-l:#F7DE9E;
+  --hay-wash:#FBF1DA;
+  --leaf:#4E7A3E;
+  --crow-ink:#5E5580;
+  --crow-wash:#EDEBF3;
+
+  /* Remap the legacy variables app.css already uses everywhere. */
+  --bg:var(--paper);
+  --panel:#FFFCF4;
+  --text:var(--ink);
+  --muted:var(--ink-2);
+  --line:var(--rule);
+  --shadow:0 6px 18px rgba(74,58,34,.10);
+  --red:var(--barn);   --redLight:var(--barn-wash);
+  --blue:var(--sky);   --blueLight:var(--sky-wash);
+  --gold:var(--hay);   --goldLight:var(--hay-wash);
+  --seed:var(--hay);   --seedLight:var(--hay-wash);
+  --crow:var(--crow-ink); --crowLight:var(--crow-wash);
+  --green:var(--leaf); --greenLight:#EBF3E7;
+  --surface-soft:#F7F1E3;
+  --piece-red-1:#E88872;  --piece-red-2:#9E2A1D;
+  --piece-blue-1:#8AC4E7; --piece-blue-2:#16496E;
+  --piece-gold:var(--hay);
+
+  /* Whose turn it is. layout-v5.js flips this on the <body>. */
+  --turn:var(--barn);
+  --turn-d:var(--barn-d);
+  --turn-wash:var(--barn-wash);
+
+  /* Rounded display face for numerals/headings. ui-rounded resolves to
+     SF Pro Rounded on iOS, which suits the storybook artwork. */
+  --display:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",
+            "Noto Sans SC","Noto Sans JP",system-ui,sans-serif;
+
+  /* Runtime layout budget — real values are written by layout-v5.js. */
+  --l5-top:38px;
+  --l5-board:340px;
+  --l5-hud:46px;
+  --l5-card:96px;
+  --l5-ctrl:38px;
+  --l5-gap:5px;
+  --l5-pad:4px;
+  --l5-rail:250px;
+  --l5-safe:0px;
+}
+
+body.l5-turn-blue{
+  --turn:var(--sky); --turn-d:var(--sky-d); --turn-wash:var(--sky-wash);
+}
+
+/* Page ground: paper with a very faint linen weave. */
+body{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(0deg,rgba(255,255,255,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,120,86,.045) 1px,transparent 1px);
+  background-size:100% 4px,4px 100%;
+  color:var(--ink);
+}
+
+/* ---------- 2. Shared chrome ------------------------------------------ */
+.btn{
+  touch-action:manipulation;
+  background:linear-gradient(180deg,#FFFDF7,#F6EFE0);
+  border-color:var(--rule);
+  box-shadow:0 2px 0 var(--paper-edge);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.btn:active{box-shadow:0 0 0 var(--paper-edge)}
+.btn.primary{background:linear-gradient(180deg,#3C82AE,var(--sky));border-color:var(--sky-d);box-shadow:0 2px 0 var(--sky-d)}
+.btn.red{background:linear-gradient(180deg,#D04A39,var(--barn));border-color:var(--barn-d);box-shadow:0 2px 0 var(--barn-d)}
+.btn.dark{background:linear-gradient(180deg,#4A3D2C,#2C2318);border-color:#2C2318;box-shadow:0 2px 0 #1B140C}
+.btn:disabled{opacity:.55;filter:saturate(.45)}
+.lang.active{background:var(--ink);border-color:var(--ink)}
+
+.mode-card{background:linear-gradient(180deg,#FFFDF6,#FAF4E7);border-color:var(--rule)}
+.mode-card h2{font-family:var(--display);letter-spacing:-.02em}
+.mode-card.classic .mode-accent{color:var(--barn)}
+.mode-card.comp .mode-accent{color:var(--sky)}
+.rule-card{background:linear-gradient(180deg,#FFFDF6,#FAF4E7);border-color:var(--rule)}
+.modal{background:linear-gradient(180deg,#FFFDF6,#F8F1E2)}
+.modal h2{font-family:var(--display)}
+
+/* The logo PNG ships on a white plate, which reads as a sticker on paper.
+   Multiply blends the plate away and leaves the mark. */
+.brand-logo{mix-blend-mode:multiply}
+
+/* Menu: centre the two mode cards instead of stranding them at the top. */
+.menu{justify-content:center!important}
+.menu .hero{margin-top:0!important;gap:18px}
+.menu .brand-logo.home{width:min(240px,60vw)}
+.mode-card{position:relative;overflow:hidden;padding-left:26px}
+.mode-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px}
+.mode-card.classic:before{background:var(--barn)}
+.mode-card.comp:before{background:var(--sky)}
+.menu .version{color:var(--ink-2);opacity:.6}
+
+/* ---------- 3. The board = a wooden seed tray of plowed plots ---------- */
+.board{
+  padding:var(--l5-pad);
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,var(--tray),var(--tray-d));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -2px 4px rgba(94,74,44,.16),
+    0 3px 0 rgba(120,98,62,.20),
+    0 0 0 2px var(--turn-wash),
+    0 10px 26px rgba(74,58,34,.14);
+  transition:box-shadow .25s ease;
+}
+/* Board rim picks up the active team's colour — in a pass-and-play game
+   this is the fastest possible "whose turn is it" signal. */
+.l5-turn-red .board{box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.55),
+  inset 0 -2px 4px rgba(94,74,44,.16),
+  0 3px 0 rgba(120,98,62,.20),
+  0 0 0 3px rgba(190,58,43,.38),
+  0 10px 26px rgba(74,58,34,.14)}
+.l5-turn-blue .board{box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.55),
+  inset 0 -2px 4px rgba(94,74,44,.16),
+  0 3px 0 rgba(120,98,62,.20),
+  0 0 0 3px rgba(42,108,153,.38),
+  0 10px 26px rgba(74,58,34,.14)}
+
+/* Line overlay must align to the grid, not the tray padding. */
+.line-layer{inset:var(--l5-pad)!important}
+.line-layer line{
+  stroke-width:2.4;
+  opacity:.9;
+  filter:drop-shadow(0 1px 1px rgba(60,40,16,.35));
+  stroke-dasharray:150;
+  animation:l5Twine .55s cubic-bezier(.3,.9,.3,1) both;
+}
+@keyframes l5Twine{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+
+/* Plots. Odd column counts (9 and 11) make :nth-child(odd) a true
+   checkerboard, which is what makes a big grid scannable. */
+.cell{
+  border:0;
+  background:var(--plot-a);
+  box-shadow:inset 0 0 0 1px rgba(140,118,80,.16),inset 0 1px 0 rgba(255,255,255,.7);
+  border-radius:6px;
+  transition:transform .1s ease,background .12s ease,box-shadow .12s ease;
+}
+.cell:nth-child(odd){background:var(--plot-b)}
+.cell:active{transform:scale(.94)}
+.cell .icon{width:98%;height:98%}
+/* An occupied plot: fade the crop so the token reads clearly. */
+.cell:has(.piece) .icon{opacity:.42;filter:saturate(.6)}
+
+/* Legal targets: gold plot with a breathing ring. */
+.cell.target.normal,.cell.target.seed,.cell.target.crow,.cell.completed{border:0!important}
+.cell.target.normal{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),0 0 0 2px rgba(216,154,34,.20)}
+.cell.target.seed{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),0 0 0 2px rgba(216,154,34,.20)}
+.cell.target.crow{background:var(--crow-wash);box-shadow:inset 0 0 0 2px var(--crow-ink),0 0 0 2px rgba(94,85,128,.20)}
+/* The pulse lives on a pseudo-element ring, not on transform: a tap target
+   should never animate its own geometry. */
+.cell.target:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 3px var(--hay);opacity:0;
+  animation:l5Plot 1.5s ease-in-out infinite;
+}
+.cell.target.crow:after{box-shadow:inset 0 0 0 3px var(--crow-ink)}
+@keyframes l5Plot{50%{opacity:.9}}
+.cell.completed{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),inset 0 0 12px rgba(216,154,34,.22)}
+/* The latest-move ring belongs to whoever just moved, not to whoever is
+   about to move, so take the colour from the token itself. */
+.cell.latest{box-shadow:inset 0 0 0 2px var(--ink-2),inset 0 1px 0 rgba(255,255,255,.7)}
+.cell.latest:has(.piece.red){box-shadow:inset 0 0 0 2px var(--barn),inset 0 1px 0 rgba(255,255,255,.7)}
+.cell.latest:has(.piece.blue){box-shadow:inset 0 0 0 2px var(--sky),inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* Wild corner = a gate post: gold plot, both team marks. */
+.cell:has(.wild-space){
+  background:linear-gradient(180deg,#F5D68F,#E9C368);
+  box-shadow:inset 0 0 0 1px rgba(163,110,16,.35),inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+/* Tokens */
+.piece{
+  border-width:2px;
+  border-color:rgba(255,252,244,.95);
+  box-shadow:0 3px 6px rgba(60,40,16,.30),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -4px 7px rgba(0,0,0,.22);
+  font-family:var(--display);
+}
+.cell.latest .piece{animation:l5Drop .3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes l5Drop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.cell.protected .piece:after{border-color:var(--hay)}
+
+/* ---------- 4. Portrait phone layout (JS-measured) --------------------- */
+body.l5-portrait .game-screen{
+  padding:0!important;
+  height:100dvh;max-height:100dvh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+body.l5-portrait .game-top,body.l5-landscape .game-top{flex-wrap:nowrap!important}
+body.l5-portrait .game-top .center-title,body.l5-landscape .game-top .center-title{
+  order:0!important;width:auto!important;flex:1 1 auto;min-width:0;
+  display:flex;align-items:center;justify-content:center;
+}
+body.l5-portrait .game-top{
+  flex:0 0 var(--l5-top)!important;
+  height:var(--l5-top)!important;min-height:0!important;
+  margin:0!important;padding:0 8px!important;
+  display:flex;align-items:center;gap:6px;
+}
+body.l5-portrait .game-top .btn.small{
+  height:calc(var(--l5-top) - 8px);min-height:0;
+  padding:0 10px;border-radius:11px;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+body.l5-portrait .game-top .right .btn.small{width:calc(var(--l5-top) - 8px);padding:0}
+body.l5-portrait .brand-logo.game{width:auto;max-height:calc(var(--l5-top) - 14px)}
+
+body.l5-portrait .game-layout{
+  flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;
+  display:flex!important;flex-direction:column;
+  gap:var(--l5-gap);overflow:hidden;
+}
+/* The panel and the wrap are given the board's height explicitly. Sizing
+   them from content lets Chromium resolve the flex base size from
+   .board-wrap{min-height:0} in app.css, which came out ~39px short and
+   pushed the board up underneath the top bar on short viewports. */
+body.l5-portrait .board-panel{
+  flex:0 0 var(--l5-board);width:100%;height:var(--l5-board);
+  max-height:none!important;aspect-ratio:auto!important;
+  /* Plain block layout inside. app.css makes both the panel and the wrap
+     flex containers with min-height:0, and the wrap then shrank ~39px below
+     its own flex-basis, which pushed the board up under the top bar. */
+  display:block!important;
+  padding:0!important;margin:var(--l5-lift,0px) 0 auto;border:0;border-radius:0;
+  background:none;box-shadow:none;overflow:visible;
+}
+body.l5-portrait .board-header{display:none!important}
+body.l5-portrait .board-wrap{
+  display:block!important;
+  width:100%;height:var(--l5-board);min-height:var(--l5-board);max-height:var(--l5-board);
+  padding:0;margin:0;overflow:visible;
+}
+body.l5-portrait .board{margin:0 auto}
+body.l5-portrait .board{width:var(--l5-board)!important;height:var(--l5-board)!important;gap:var(--l5-cellgap,2px)}
+
+/* Side rail becomes the bottom stack. */
+body.l5-portrait .side{
+  flex:0 0 auto;min-height:0;width:100%;
+  display:flex!important;flex-direction:column;align-items:stretch!important;gap:var(--l5-gap);
+  padding:0 6px calc(7px + var(--l5-safe));
+  overflow:hidden!important;
+}
+
+/* HUD: one slim bar, left edge painted with the active team's colour. */
+body.l5-portrait .status-card{
+  flex:0 0 auto;height:var(--l5-hud);padding:0;overflow:hidden;
+  border-radius:13px;border:1px solid var(--rule);
+  border-left:5px solid var(--turn);
+  background:linear-gradient(90deg,var(--turn-wash),#FFFCF4 42%);
+  box-shadow:0 2px 0 var(--paper-edge);
+  display:flex;flex-direction:column;
+}
+body.l5-portrait .status-row{flex:1 1 auto;min-height:0;display:flex;align-items:center;gap:8px;padding:0 10px 0 8px}
+body.l5-portrait .current-token{width:28px;height:28px;flex:0 0 28px;font-size:14px;font-family:var(--display);box-shadow:0 2px 4px rgba(60,40,16,.22)}
+body.l5-portrait .current-info{display:flex;align-items:baseline;gap:6px;flex:1;min-width:0}
+body.l5-portrait .current-name{font-size:14px;font-weight:800;letter-spacing:-.01em}
+body.l5-portrait .current-turn{font-size:11px;margin:0;color:var(--ink-2)}
+body.l5-portrait .timer{min-width:74px;padding:1px 8px;border-radius:10px;border-color:var(--rule);background:#FFFCF4}
+body.l5-portrait .timer-label{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+body.l5-portrait .timer-value{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body.l5-portrait .timer.warn{background:var(--barn-wash);border-color:var(--barn);color:var(--barn-d);animation:l5Warn 1s ease-in-out infinite}
+@keyframes l5Warn{50%{background:#FBD9D2}}
+body.l5-portrait .deckbox{min-width:40px;text-align:center}
+body.l5-portrait .decknum{font-family:var(--display);font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+body.l5-portrait .decklabel{font-size:8px;color:var(--ink-2)}
+
+/* Score strip — shown only when there is vertical room for it. */
+body.l5-portrait .player-badges{display:none!important}
+body.l5-portrait.l5-has-score .player-badges{
+  display:grid!important;grid-template-columns:1fr 1fr;gap:0;margin:0;
+  flex:0 0 30px;border-top:1px solid var(--rule);
+}
+body.l5-portrait .player-badge{
+  border:0;border-radius:0;padding:0 10px;background:none;
+  display:flex;align-items:center;gap:7px;box-shadow:none;
+}
+body.l5-portrait .player-badge+.player-badge{border-left:1px solid var(--rule)}
+body.l5-portrait .player-badge.active,body.l5-portrait .player-badge.focus{box-shadow:none;background:rgba(255,255,255,.6)}
+body.l5-portrait .mini-token{width:19px;height:19px;flex:0 0 19px;font-size:10px}
+body.l5-portrait .badge-text{font-size:11px;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:baseline}
+body.l5-portrait .badge-text strong{display:inline;font-size:11px}
+
+/* Hand: five equal cards, sized to swallow the leftover height. */
+body.l5-portrait .hand-card{
+  flex:0 0 auto;padding:5px;margin:0;border-radius:14px;
+  border:1px solid var(--rule);background:linear-gradient(180deg,#FFFCF4,#F8F1E2);
+  box-shadow:0 2px 0 var(--paper-edge);overflow:visible;
+}
+body.l5-portrait .hand-head{display:none!important}
+body.l5-portrait .hand{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;margin:0;padding:0;overflow:visible!important;
+}
+body.l5-portrait .card{
+  touch-action:manipulation;
+  width:100%;min-width:0;height:var(--l5-card);aspect-ratio:auto!important;
+  padding:5px 3px 4px;border-radius:11px;
+  border:1px solid var(--rule);background:linear-gradient(180deg,#FFFDF7,#F5EDDC);
+  box-shadow:0 2px 0 var(--paper-edge);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;
+  transition:transform .13s cubic-bezier(.2,1.3,.4,1),box-shadow .13s ease,background .13s ease;
+}
+body.l5-portrait .card-icon{
+  width:auto;height:auto;flex:1 1 auto;min-height:0;aspect-ratio:1/1;max-width:100%;
+}
+body.l5-portrait .card-name{
+  font-size:clamp(9px,2.6vw,12px);line-height:1.12;color:var(--ink-2);
+  flex:0 0 auto;-webkit-line-clamp:2;
+}
+body.l5-portrait .card.selected{
+  transform:translateY(-7px);
+  background:linear-gradient(180deg,#FFF8E4,var(--hay-wash));
+  box-shadow:0 0 0 2px var(--hay),0 8px 16px rgba(140,100,20,.24);
+}
+body.l5-portrait .card.seed{border-color:var(--hay)}
+body.l5-portrait .card.crow{border-color:var(--crow-ink)}
+body.l5-portrait .special-tag{
+  top:3px;right:3px;width:16px;height:16px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;line-height:1;color:#fff;
+  background:var(--hay);box-shadow:0 1px 2px rgba(60,40,16,.3);
+}
+body.l5-portrait .card.crow .special-tag{background:var(--crow-ink)}
+
+/* One-line hint, and the dead-card action. */
+body.l5-portrait .message-card,body.l5-portrait .selection-preview{display:none!important}
+body.l5-portrait.l5-has-hint .message-card{
+  display:flex!important;flex:0 0 auto;min-height:0;height:22px;padding:0 10px;
+  border:0;background:none;box-shadow:none;
+  font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body.l5-portrait .utility-row{display:none!important}
+body.l5-portrait .controls{
+  flex:0 0 var(--l5-ctrl);height:var(--l5-ctrl);min-height:0;margin:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+body.l5-portrait .controls .btn{
+  flex:0 1 auto;min-width:130px;height:100%;min-height:0;padding:0 18px;
+  border-radius:11px;font-size:13.5px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+body.l5-portrait .dead-status{font-size:11px;color:var(--ink-2)}
+body.l5-portrait .review-summary{flex:0 0 auto;padding:10px;border-radius:14px}
+
+/* ---------- 5. Landscape phone / tablet ------------------------------- */
+body.l5-landscape .game-screen{padding:0!important;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body.l5-landscape .game-top{flex:0 0 var(--l5-top)!important;height:var(--l5-top)!important;min-height:0!important;margin:0!important;padding:0 8px!important;display:flex;align-items:center}
+body.l5-landscape .game-top .btn.small{height:calc(var(--l5-top) - 6px);min-height:0;padding:0 10px;display:inline-flex;align-items:center}
+body.l5-landscape .game-layout{
+  flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--l5-rail);
+  gap:6px;padding:0 6px calc(7px + var(--l5-safe));overflow:hidden;
+}
+body.l5-landscape .board-panel{padding:0!important;border:0;background:none;box-shadow:none;max-height:none!important;display:block!important;align-self:center}
+body.l5-landscape .board-header{display:none!important}
+body.l5-landscape .board-wrap{display:block!important;width:100%;
+  height:var(--l5-board);min-height:var(--l5-board);max-height:var(--l5-board);padding:0;margin:0}
+body.l5-landscape .board{margin:0 auto}
+body.l5-landscape .board{width:var(--l5-board)!important;height:var(--l5-board)!important;gap:var(--l5-cellgap,2px)}
+body.l5-landscape .side{display:flex!important;flex-direction:column;align-items:stretch!important;gap:5px;overflow:hidden!important;min-height:0}
+body.l5-landscape .status-card{flex:0 0 auto;padding:6px 8px;border-radius:12px;border-left:5px solid var(--turn);background:linear-gradient(90deg,var(--turn-wash),#FFFCF4 55%)}
+body.l5-landscape .hand-card{flex:0 0 auto;min-height:0;padding:5px;border-radius:12px;display:flex;flex-direction:column}
+body.l5-landscape .hand{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;flex:0 0 auto;min-height:0;overflow:visible!important}
+body.l5-landscape .card{touch-action:manipulation;width:100%;height:auto;aspect-ratio:.74!important;padding:5px 3px;border-radius:11px;
+  border:1px solid var(--rule);background:linear-gradient(180deg,#FFFDF7,#F5EDDC);box-shadow:0 2px 0 var(--paper-edge)}
+body.l5-landscape .card-name{font-size:11.5px;line-height:1.15;color:var(--ink-2)}
+body.l5-landscape .card.selected{transform:translateY(-5px);background:linear-gradient(180deg,#FFF8E4,var(--hay-wash));box-shadow:0 0 0 2px var(--hay),0 7px 14px rgba(140,100,20,.22)}
+body.l5-landscape .special-tag{top:3px;right:3px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--hay)}
+body.l5-landscape .card.crow .special-tag{background:var(--crow-ink)}
+body.l5-landscape .hand-title{font-size:13px}
+body.l5-landscape .hand-sub{font-size:11px;color:var(--ink-2)}
+body.l5-landscape .controls .btn{width:100%;min-height:38px}
+body.l5-landscape .card-icon{width:auto;height:auto;flex:1 1 auto;min-height:0;aspect-ratio:1/1}
+body.l5-landscape .controls{flex:0 0 auto}
+body.l5-landscape .utility-row,body.l5-landscape .message-card{display:none!important}
+
+/* ---------- 6. Zoom: trade overview for bigger, easier-to-hit plots ---- */
+.l5-zoom-btn{font-family:var(--display);font-variant-numeric:tabular-nums}
+.l5-zoom-btn.is-on{background:linear-gradient(180deg,#F0C25C,var(--hay));border-color:#B27C13;box-shadow:0 2px 0 #B27C13;color:#3A2708}
+body.l5-zoom .board-wrap{
+  display:flex!important;overflow:auto;-webkit-overflow-scrolling:touch;
+  align-items:center;justify-content:flex-start;
+  overscroll-behavior:contain;scrollbar-width:none;
+  border-radius:14px;
+  box-shadow:inset 0 0 0 1px var(--rule);
+}
+body.l5-zoom .board-wrap::-webkit-scrollbar{display:none}
+body.l5-zoom .board{
+  width:var(--l5-zoom)!important;height:var(--l5-zoom)!important;
+  /* app.css clamps the board with max-width:100%, which would undo the zoom. */
+  max-width:none!important;max-height:none!important;
+  flex:0 0 auto;margin:auto;
+}
+
+/* ---------- 7. Quality floor ------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  .cell.target:after,.timer.warn,.cell.latest .piece,.line-layer line{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+.cell:focus-visible,.card:focus-visible{outline:3px solid var(--hay);outline-offset:2px}
