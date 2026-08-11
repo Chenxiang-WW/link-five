@@ -18,6 +18,8 @@ assert.ok(css.includes('.game-mobile-tool{display:none}'),'mobile top utility cl
 assert.ok(css.includes('.utility-row,.message-card,.selection-preview{display:none!important}'),'secondary phone UI must yield space');
 assert.ok(css.includes('grid-template-rows:min(calc(100vw),calc(100dvh - 212px)) minmax(0,1fr)'),'portrait layout must prioritize the board');
 assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),'hand must remain five columns');
+assert.ok(app.includes('class=\"brand-logo home\"'),'home must use the supplied boxed logo');
+assert.ok(!app.includes('class=\"brandline\"'),'home must not duplicate the Link Five title');
 
 const files=[];
 for(const dir of ['assets/cards','assets/special','assets/logo','assets/sounds']){

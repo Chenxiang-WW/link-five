@@ -620,3 +620,244 @@ html,body,#app{overscroll-behavior:none}
   .card-icon{width:68%}.card-name{font-size:8px}
   .controls,.controls .btn{height:29px;min-height:29px;font-size:10px}
 }
+
+
+/* ================================================================
+   v4.9 FINAL MOBILE BOARD EDITION
+   Mobile design contract:
+   1) Board width is the hard maximum priority.
+   2) Five-card hand is always fully visible.
+   3) HUD is a compact single strip.
+   4) Secondary message/utility UI yields space.
+   5) Home page uses only the supplied boxed logo; no duplicate title.
+   ================================================================ */
+
+/* Home: boxed logo only. */
+.menu .hero{margin-top:52px;gap:0;width:min(980px,100%)}
+.menu .brand-logo.home{display:block;width:min(300px,72vw);height:auto;object-fit:contain;margin:0 auto}
+.menu .mode-grid{margin-top:44px}
+.menu .tagline,.menu .brandline,.menu .version{display:none}
+.menu .menu-bottom{margin-top:22px}
+@media (max-width:700px){
+  .menu{padding:14px}
+  .menu-head{top:12px;left:12px;right:12px}
+  .menu .hero{margin-top:58px}
+  .menu .brand-logo.home{width:min(230px,62vw)}
+  .menu .mode-grid{grid-template-columns:1fr;width:100%;gap:12px;margin-top:30px}
+  .menu .mode-card{padding:18px 18px;border-radius:18px}
+  .menu .mode-card h2{font-size:20px;margin-bottom:5px}
+  .menu .mode-card p{font-size:13px;margin-bottom:10px}
+}
+
+/* Portrait phones: use the entire physical width for the square board. */
+@media (max-width:600px) and (orientation:portrait){
+  html,body,#app{width:100%;height:100%;overflow:hidden}
+  .game-screen{
+    padding:0;
+    width:100vw;
+    height:100dvh;
+    min-height:100dvh;
+    max-height:100dvh;
+    overflow:hidden;
+  }
+  .game-top{
+    height:30px;
+    min-height:30px;
+    flex:0 0 30px;
+    margin:0;
+    padding:0 4px;
+    gap:4px;
+  }
+  .game-top .left,.game-top .right{gap:3px}
+  .game-top .btn.small{
+    min-width:30px;
+    width:30px;
+    height:30px;
+    min-height:30px;
+    padding:2px 5px;
+    border-radius:8px;
+    font-size:12px;
+  }
+  .game-top .left .btn.small{width:auto;min-width:47px;padding-inline:7px}
+  .brand-logo.game{width:96px;max-height:23px}
+
+  .game-layout{
+    width:100vw;
+    max-width:none;
+    height:auto;
+    min-height:0;
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto minmax(0,1fr);
+    gap:3px;
+    flex:1 1 auto;
+    overflow:hidden;
+  }
+  .board-panel{
+    width:100vw;
+    height:auto;
+    aspect-ratio:1/1;
+    padding:0;
+    margin:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow:hidden;
+  }
+  .board-header{display:none!important}
+  .board-wrap{
+    width:100vw;
+    height:100%;
+    min-height:0;
+    padding:0;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .board{
+    width:100vw;
+    height:100vw;
+    max-width:100vw;
+    max-height:100vw;
+    gap:1px;
+    flex:0 0 auto;
+  }
+  .cell{border-radius:4px;border-width:1px}
+  .cell .icon{width:90%;height:90%}
+  .piece{
+    width:78%;height:78%;max-width:none;max-height:none;
+    border-width:2px;
+    font-size:clamp(9px,3vw,15px);
+  }
+
+  /* Compact HUD rail. */
+  .side{
+    width:100vw;
+    min-width:0;
+    min-height:0;
+    overflow:hidden!important;
+    padding:0 4px 4px;
+    gap:3px;
+    display:flex;
+    flex-direction:column;
+  }
+  .status-card{
+    flex:0 0 auto;
+    width:100%;
+    padding:4px 7px;
+    margin:0;
+    border-radius:10px;
+    box-shadow:0 2px 7px rgba(25,25,35,.07);
+  }
+  .status-row{min-height:32px;gap:6px}
+  .current-token{width:29px;height:29px;flex:0 0 29px;font-size:13px}
+  .current-info{min-width:0;display:flex;align-items:baseline;gap:4px;flex:1}
+  .current-name{font-size:12px;line-height:1}
+  .current-turn{font-size:9px;line-height:1}
+  .timer{min-width:70px;padding:2px 5px;border-radius:9px}
+  .timer-label{font-size:7px;line-height:1}
+  .timer-value{font-size:18px;line-height:1.05}
+  .deckbox{min-width:35px}.decknum{font-size:18px;line-height:1}.decklabel{font-size:7px}
+  .player-badges{display:none!important}
+
+  /* Hand is a fixed five-column rail. It never scrolls. */
+  .hand-card{
+    flex:0 0 auto;
+    width:100%;
+    padding:3px 3px 2px;
+    margin:0;
+    border-radius:11px;
+    overflow:visible;
+    box-shadow:0 2px 7px rgba(25,25,35,.06);
+  }
+  .hand-head{display:none!important}
+  .hand{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:4px;
+    width:100%;
+    margin:0;
+    padding:2px 0;
+    overflow:visible!important;
+  }
+  .card{
+    width:100%;
+    min-width:0;
+    height:auto;
+    aspect-ratio:.82;
+    padding:3px 2px;
+    border-radius:9px;
+    box-shadow:0 2px 0 #dddde2;
+  }
+  .card-icon{width:72%;height:auto;aspect-ratio:1;flex:0 0 auto}
+  .card-name{font-size:clamp(8px,2.25vw,10px);line-height:1.04;-webkit-line-clamp:2}
+  .special-tag{top:2px;right:2px;font-size:8px}
+  .card.selected{transform:translateY(-4px)}
+
+  /* Only dead-card replacement remains visible below the hand. */
+  .message-card,.selection-preview,.utility-row{display:none!important}
+  .controls{
+    flex:0 0 32px;
+    min-height:32px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    margin:0;
+  }
+  .controls .btn{min-height:32px;height:32px;padding:4px 10px;font-size:11px;border-radius:9px}
+  .dead-status{font-size:9px}
+}
+
+/* Short portrait phones: keep all five cards and reduce only chrome. */
+@media (max-width:600px) and (orientation:portrait) and (max-height:720px){
+  .game-top{height:27px;min-height:27px;flex-basis:27px}
+  .game-top .btn.small{height:27px;min-height:27px}
+  .brand-logo.game{width:90px;max-height:21px}
+  .status-card{padding:3px 6px}
+  .status-row{min-height:29px}
+  .current-token{width:27px;height:27px;flex-basis:27px}
+  .timer{min-width:66px}.timer-value{font-size:17px}
+  .hand-card{padding:2px 2px 1px}
+  .hand{gap:3px;padding:1px 0}
+  .card{aspect-ratio:.86;padding:2px 1px}
+  .card-icon{width:68%}
+  .card-name{font-size:8px}
+  .controls,.controls .btn{height:29px;min-height:29px}
+}
+
+/* Very narrow phones: board remains full width; five cards stay on one row. */
+@media (max-width:360px) and (orientation:portrait){
+  .hand{gap:3px}
+  .card{padding:2px 1px;border-radius:8px}
+  .card-icon{width:65%}
+  .card-name{font-size:8px}
+}
+
+/* Landscape phones/tablets: board gets the maximum possible height; hand stays in a fixed rail. */
+@media (max-width:900px) and (orientation:landscape){
+  .game-screen{padding:0;height:100dvh;max-height:100dvh;overflow:hidden}
+  .game-top{height:28px;min-height:28px;flex-basis:28px;margin:0;padding:0 4px}
+  .game-top .btn.small{height:28px;min-height:28px;padding:2px 6px}
+  .brand-logo.game{width:94px;max-height:22px}
+  .game-layout{grid-template-columns:minmax(0,1fr) 250px;gap:4px;width:100%;max-width:none}
+  .board-panel{padding:0;border:0;border-radius:0;box-shadow:none}
+  .board{width:min(calc(100dvh - 30px),100%);height:min(calc(100dvh - 30px),100%);gap:1px}
+  .cell{border-radius:4px}
+  .cell .icon{width:90%;height:90%}
+  .piece{width:78%;height:78%;max-width:none;max-height:none}
+  .side{padding:0 4px 4px;gap:3px;overflow:hidden!important}
+  .status-card{padding:4px 6px;border-radius:10px}
+  .status-row{min-height:30px;gap:5px}
+  .current-token{width:27px;height:27px;flex-basis:27px}
+  .current-name{font-size:11px}.current-turn{font-size:8px}
+  .timer{min-width:65px}.timer-value{font-size:17px}
+  .deckbox{min-width:30px}.decknum{font-size:17px}.decklabel{font-size:8px}
+  .hand-card{padding:3px 4px;border-radius:10px}
+  .hand{gap:3px;padding:2px 0}
+  .card{aspect-ratio:.84;padding:2px 1px;border-radius:8px}
+  .card-icon{width:70%}.card-name{font-size:8px}
+  .controls,.controls .btn{height:29px;min-height:29px;font-size:10px}
+}
