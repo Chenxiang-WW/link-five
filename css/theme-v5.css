@@ -38,6 +38,15 @@
   --hay-l:#F7DE9E;
   --hay-wash:#FBF1DA;
   --leaf:#4E7A3E;
+  /* Legal target = "you may plant here". Green is the one hue that is not
+     already spoken for, and it separates cleanly from the warm board. */
+  --plant:#2F7D33;
+  --plant-fill:#C9E7C2;
+  --plant-glow:rgba(47,125,51,.24);
+  /* Wild corners belong to both teams, so they read as neutral stone
+     rather than competing with gold. */
+  --stone:#E4DED2;
+  --stone-ink:#9C917E;
   --crow-ink:#5E5580;
   --crow-wash:#EDEBF3;
 
@@ -108,7 +117,11 @@ body{
 .btn.primary{background:linear-gradient(180deg,#3C82AE,var(--sky));border-color:var(--sky-d);box-shadow:0 2px 0 var(--sky-d)}
 .btn.red{background:linear-gradient(180deg,#D04A39,var(--barn));border-color:var(--barn-d);box-shadow:0 2px 0 var(--barn-d)}
 .btn.dark{background:linear-gradient(180deg,#4A3D2C,#2C2318);border-color:#2C2318;box-shadow:0 2px 0 #1B140C}
-.btn:disabled{opacity:.55;filter:saturate(.45)}
+.btn:disabled{
+  opacity:1;filter:none;transform:none;
+  background:linear-gradient(180deg,#F1ECE0,#E6DFCF)!important;
+  border-color:#D9D1BF!important;color:#A69A85!important;box-shadow:none!important;
+}
 .lang.active{background:var(--ink);border-color:var(--ink)}
 
 .mode-card{background:linear-gradient(180deg,#FFFDF6,#FAF4E7);border-color:var(--rule)}
@@ -124,9 +137,27 @@ body{
 .brand-logo{mix-blend-mode:multiply}
 
 /* Menu: centre the two mode cards instead of stranding them at the top. */
-.menu{justify-content:center!important}
-.menu .hero{margin-top:0!important;gap:18px}
-.menu .brand-logo.home{width:min(240px,60vw)}
+/* app.css sets .screen{min-height:0} and pins .menu-head absolutely, so a
+   vertically centred hero slides underneath the language buttons. Put the
+   header back in normal flow and let the hero own the space that is left:
+   now nothing can overlap, at any height. */
+.menu{
+  min-height:100dvh!important;
+  display:flex!important;flex-direction:column;
+  justify-content:flex-start!important;
+  padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px))!important;
+}
+.menu .menu-head{
+  position:static!important;top:auto;left:auto;right:auto;
+  flex:0 0 auto;width:100%;justify-content:flex-end;margin:0 0 4px;
+}
+.menu .hero{
+  flex:1 1 auto;min-height:0;margin:0!important;
+  justify-content:center;gap:clamp(18px,4.5vh,38px);
+}
+.menu .brand-logo.home{width:min(330px,80vw)!important;height:auto}
+.menu .mode-grid{margin-top:0!important}
+.menu .menu-bottom{margin-top:0!important}
 .mode-card{position:relative;overflow:hidden;padding-left:26px}
 .mode-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px}
 .mode-card.classic:before{background:var(--barn)}
@@ -190,19 +221,27 @@ body{
 
 /* Legal targets: gold plot with a breathing ring. */
 .cell.target.normal,.cell.target.seed,.cell.target.crow,.cell.completed{border:0!important}
-.cell.target.normal{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),0 0 0 2px rgba(216,154,34,.20)}
-.cell.target.seed{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),0 0 0 2px rgba(216,154,34,.20)}
+.cell.target.normal{background:var(--plant-fill);box-shadow:inset 0 0 0 2px var(--plant),0 0 0 2px var(--plant-glow)}
+.cell.target.seed{background:var(--plant-fill);box-shadow:inset 0 0 0 2px var(--plant),0 0 0 2px var(--plant-glow)}
 .cell.target.crow{background:var(--crow-wash);box-shadow:inset 0 0 0 2px var(--crow-ink),0 0 0 2px rgba(94,85,128,.20)}
 /* The pulse lives on a pseudo-element ring, not on transform: a tap target
    should never animate its own geometry. */
 .cell.target:after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 0 0 3px var(--hay);opacity:0;
+  box-shadow:inset 0 0 0 3px var(--plant);opacity:0;
   animation:l5Plot 1.5s ease-in-out infinite;
 }
 .cell.target.crow:after{box-shadow:inset 0 0 0 3px var(--crow-ink)}
 @keyframes l5Plot{50%{opacity:.9}}
-.cell.completed{background:var(--hay-wash);box-shadow:inset 0 0 0 2px var(--hay),inset 0 0 12px rgba(216,154,34,.22)}
+/* The strongest affordance is not the target's colour but the contrast
+   against everything else: once a card is picked, illegal plots recede.
+   Completed lines stay bright so the score is still readable. */
+.board:has(.cell.target) .cell:not(.target):not(.completed){opacity:.45}
+/* Occupied plots are the thing you plan around, so they only half-recede:
+   the dim is there to quiet 100 crop icons, not to hide the game state. */
+.board:has(.cell.target) .cell:has(.piece){opacity:.82}
+.cell{transition:transform .1s ease,background .12s ease,box-shadow .12s ease,opacity .15s ease}
+.cell.completed{background:#F7E2A8;box-shadow:inset 0 0 0 2px #C4881A,inset 0 0 14px rgba(196,136,26,.30)}
 /* The latest-move ring belongs to whoever just moved, not to whoever is
    about to move, so take the colour from the token itself. */
 .cell.latest{box-shadow:inset 0 0 0 2px var(--ink-2),inset 0 1px 0 rgba(255,255,255,.7)}
@@ -211,8 +250,8 @@ body{
 
 /* Wild corner = a gate post: gold plot, both team marks. */
 .cell:has(.wild-space){
-  background:linear-gradient(180deg,#F5D68F,#E9C368);
-  box-shadow:inset 0 0 0 1px rgba(163,110,16,.35),inset 0 1px 0 rgba(255,255,255,.6);
+  background:linear-gradient(180deg,#EFEAE0,var(--stone));
+  box-shadow:inset 0 0 0 1px rgba(120,110,92,.34),inset 0 1px 0 rgba(255,255,255,.62);
 }
 
 /* Tokens */

@@ -214,6 +214,45 @@ each time that no element hides under the top bar, nothing leaves the
 viewport, the page never scrolls, and every hand card and board corner is
 hit-testable. All 18 runs are clean with no console errors.
 
+
+### v5.1 — fixes from real-device feedback (iPhone 15 Pro Max, Safari)
+
+**Home screen: the logo overlapped the language buttons.** `app.css` sets
+`.screen{min-height:0}` and pins `.menu-head` with `position:absolute`, so
+once the hero was vertically centred it slid underneath that row. The header
+is now a normal flow item at the top of a full-height flex column and the
+hero owns whatever space is left, which makes overlap structurally
+impossible at any viewport height. The logo grew from 240px to
+`min(330px, 80vw)` — 330px on a Pro Max, 300px on an iPhone SE, still with
+clearance from the language row.
+
+**Legal target plots were nearly invisible.** The board is warm cream and
+the target highlight was pale gold on top of it — barely a difference in
+either hue or lightness. Worse, gold meant three different things at once:
+wild corner, legal target, and completed five. The palette is now one
+colour per meaning:
+
+| Colour | Meaning |
+| --- | --- |
+| Green (`#2F7D33` ring on `#C9E7C2`) | You may plant here |
+| Gold (`#C4881A` on `#F7E2A8`) | Completed five / protected piece |
+| Purple | Crow removal target |
+| Warm stone | Wild corner (belongs to both teams) |
+| Team red / blue | Tokens, board rim, HUD edge |
+
+Colour alone is still not the strongest signal, so contrast does the real
+work: **once a card is selected, illegal plots drop to 45% opacity.**
+Occupied plots only go to 82%, because those are what you plan around — the
+dim exists to quiet 100 crop icons, not to hide the game state.
+
+**A disabled button looked enabled.** `更换死牌` at `opacity:.55` on a red
+fill read as a solid mauve button. Disabled controls are now flat grey with
+no shadow.
+
+Note for the gauntlet: it used to click only hand card #1, so a legitimately
+dead card showed up as "0 moves". It now tries the whole hand before
+reporting a problem.
+
 ### Not done
 
 `css/app.css` still contains the 15 conflicting media-query blocks. They
